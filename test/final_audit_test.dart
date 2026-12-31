@@ -97,4 +97,54 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('App lock settings'), findsOneWidget);
   });
+
+  test('WebDemoNotificationClient safely disables OS alarms on browser demo', () async {
+    final webClient = WebDemoNotificationClient();
+    await webClient.initialize();
+    expect(await webClient.areNotificationsAllowed(), false);
+    expect(await webClient.requestPermission(), false);
+    await webClient.cancelAll();
+  });
+
+  testWidgets('Web demo banner renders on wide desktop and opens info dialog', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 820);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      FleuviApp(
+        profileRepository: InMemoryProfileRepository(
+          const UserProfile(onboardingCompleted: true, preferredName: 'Maya'),
+        ),
+        trackingRepository: InMemoryTrackingRepository(),
+        cycleRepository: InMemoryCycleRepository(),
+        reminderRepository: InMemoryReminderRepository(),
+        diaryRepository: InMemoryDiaryRepository(),
+        securityRepository: InMemorySecurityRepository(),
+        notificationClient: WebDemoNotificationClient(),
+        biometricAuthClient: FakeBiometricAuthClient(available: false),
+        enablePlatformPrivacyChannel: false,
+        splashDuration: Duration.zero,
+        showWebDemoBanner: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Interactive Browser Demo • Data stays in this browser'),
+      findsOneWidget,
+    );
+
+    await tester.tap(
+      find.text('Interactive Browser Demo • Data stays in this browser'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Interactive Browser Demo'), findsOneWidget);
+    expect(find.textContaining('Browser storage:'), findsOneWidget);
+    await tester.tap(find.text('Got it'));
+    await tester.pumpAndSettle();
+  });
 }

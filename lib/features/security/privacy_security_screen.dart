@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -109,10 +110,15 @@ class PrivacySecurityScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 12),
                                     Text(
-                                      '• Stored locally in encrypted Android Keystore storage.\n'
-                                      '• No cloud uploads, no ads, and no third-party trackers.\n'
-                                      '• Never shared or sold to anyone.\n'
-                                      '• You can export or permanently delete all data anytime.',
+                                      kIsWeb
+                                          ? '• Browser demo: data stays locally inside this browser (localStorage + Web Crypto).\n'
+                                              '• No cloud uploads, no ads, and no third-party trackers.\n'
+                                              '• Avoid entering sensitive personal health info on shared computers.\n'
+                                              '• You can export or permanently delete all demo data anytime.'
+                                          : '• Stored locally in encrypted Android Keystore storage.\n'
+                                              '• No cloud uploads, no ads, and no third-party trackers.\n'
+                                              '• Never shared or sold to anyone.\n'
+                                              '• You can export or permanently delete all data anytime.',
                                       style: textTheme.bodySmall?.copyWith(
                                         color: AppColors.plumText,
                                         height: 1.55,
@@ -210,7 +216,9 @@ class PrivacySecurityScreen extends StatelessWidget {
                                                 style: textTheme.titleSmall,
                                               ),
                                               Text(
-                                                'Blocks screenshots & task-switcher previews on Android',
+                                                kIsWeb
+                                                    ? 'Available in the Android app only'
+                                                    : 'Blocks screenshots & task-switcher previews on Android',
                                                 style: textTheme.bodySmall,
                                               ),
                                             ],

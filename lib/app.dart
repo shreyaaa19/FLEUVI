@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/web_demo_banner.dart';
 import 'data/models/user_profile.dart';
 import 'data/repositories/cycle_repository.dart';
 import 'data/repositories/diary_repository.dart';
@@ -33,6 +35,7 @@ class FleuviApp extends StatefulWidget {
     this.biometricAuthClient,
     this.enablePlatformPrivacyChannel = true,
     this.splashDuration = const Duration(milliseconds: 1100),
+    this.showWebDemoBanner = kIsWeb,
   });
 
   final ProfileRepository? profileRepository;
@@ -45,6 +48,7 @@ class FleuviApp extends StatefulWidget {
   final BiometricAuthClient? biometricAuthClient;
   final bool enablePlatformPrivacyChannel;
   final Duration splashDuration;
+  final bool showWebDemoBanner;
 
   @override
   State<FleuviApp> createState() => _FleuviAppState();
@@ -60,6 +64,7 @@ class _FleuviAppState extends State<FleuviApp> with WidgetsBindingObserver {
   late final NotificationClient _notificationClient;
   late final BiometricAuthClient _biometricClient;
   late final SecurityController _securityController;
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 
   bool _isLoading = true;
   UserProfile? _profile;
@@ -77,8 +82,8 @@ class _FleuviAppState extends State<FleuviApp> with WidgetsBindingObserver {
     _diaryRepository = widget.diaryRepository ?? SecureDiaryRepository();
     _securityRepository =
         widget.securityRepository ?? SecureSecurityRepository();
-    _notificationClient =
-        widget.notificationClient ?? FlutterLocalNotificationClient();
+    _notificationClient = widget.notificationClient ??
+        (kIsWeb ? WebDemoNotificationClient() : FlutterLocalNotificationClient());
     _biometricClient =
         widget.biometricAuthClient ?? LocalAuthBiometricClient();
     _securityController = SecurityController(
@@ -146,9 +151,20 @@ class _FleuviAppState extends State<FleuviApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: _navigatorKey,
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
+      builder: (context, child) {
+        final content = child ?? const SizedBox.shrink();
+        if (widget.showWebDemoBanner) {
+          return WebDemoFrame(
+            navigatorKey: _navigatorKey,
+            child: content,
+          );
+        }
+        return content;
+      },
       home: ListenableBuilder(
         listenable: _securityController,
         builder: (context, _) => AnimatedSwitcher(

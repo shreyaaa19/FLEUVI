@@ -47,7 +47,7 @@ abstract class NotificationClient {
   Future<void> cancelAll();
 }
 
-/// Real Android local notification client powered by `flutter_local_notifications` v23.
+/// Real Android local notification client powered by `flutter_local_notifications` 21.0.0.
 class FlutterLocalNotificationClient implements NotificationClient {
   FlutterLocalNotificationClient({
     FlutterLocalNotificationsPlugin? plugin,
@@ -58,7 +58,7 @@ class FlutterLocalNotificationClient implements NotificationClient {
 
   @override
   Future<void> initialize({NotificationActionHandler? onAction}) async {
-    if (_initialized) return;
+    if (kIsWeb || _initialized) return;
 
     tz_data.initializeTimeZones();
     _configureLocalTimezone();
@@ -160,6 +160,7 @@ class FlutterLocalNotificationClient implements NotificationClient {
     String? payload,
     bool includeCheckActions = false,
   }) async {
+    if (kIsWeb) return;
     await initialize();
     final tzDate = tz.TZDateTime.from(scheduledAt, tz.local);
     await _plugin.zonedSchedule(
@@ -189,6 +190,7 @@ class FlutterLocalNotificationClient implements NotificationClient {
     String? payload,
     bool includeCheckActions = false,
   }) async {
+    if (kIsWeb) return;
     await initialize();
     final now = tz.TZDateTime.now(tz.local);
     var scheduled = tz.TZDateTime(
@@ -221,15 +223,62 @@ class FlutterLocalNotificationClient implements NotificationClient {
 
   @override
   Future<void> cancel(int id) async {
+    if (kIsWeb) return;
     await initialize();
     await _plugin.cancel(id: id);
   }
 
   @override
   Future<void> cancelAll() async {
+    if (kIsWeb) return;
     await initialize();
     await _plugin.cancelAll();
   }
+}
+
+/// Honest browser-demo notification client for Flutter Web.
+/// Prevents crashes while clearly reporting that OS-level background alarms
+/// require the Android app.
+class WebDemoNotificationClient implements NotificationClient {
+  @override
+  Future<void> initialize({NotificationActionHandler? onAction}) async {}
+
+  @override
+  Future<bool> areNotificationsAllowed() async => false;
+
+  @override
+  Future<bool> requestPermission() async => false;
+
+  @override
+  Future<void> scheduleOnce({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime scheduledAt,
+    required String channelId,
+    required String channelName,
+    String? payload,
+    bool includeCheckActions = false,
+  }) async {}
+
+  @override
+  Future<void> scheduleDaily({
+    required int id,
+    required String title,
+    required String body,
+    required int hour,
+    required int minute,
+    required String channelId,
+    required String channelName,
+    String? payload,
+    bool includeCheckActions = false,
+  }) async {}
+
+  @override
+  Future<void> cancel(int id) async {}
+
+  @override
+  Future<void> cancelAll() async {}
 }
 
 /// Safe in-memory fake client for automated unit & widget tests.

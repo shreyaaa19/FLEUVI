@@ -1,0 +1,35 @@
+{
+    "name": "FLEUVI — Your flow, your glow.",
+    "short_name": "FLEUVI",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#FFF7F9",
+    "theme_color": "#E07A96",
+    "description": "Interactive browser demo of FLEUVI, a gentle privacy-first menstrual health and period-care app.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

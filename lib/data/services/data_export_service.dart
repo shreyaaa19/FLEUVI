@@ -1,14 +1,12 @@
 import 'dart:convert';
-import 'dart:io';
-
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../models/daily_log_entry.dart';
 import '../models/diary_entry.dart';
 import '../models/period_cycle.dart';
 import '../models/reminder_settings.dart';
 import '../models/user_profile.dart';
+import 'data_export_platform_io.dart'
+    if (dart.library.js_interop) 'data_export_platform_web.dart';
 
 /// Builds clean, human-readable JSON exports of the user's private records.
 /// Never includes sensitive security fields such as PIN hashes or recovery hashes.
@@ -52,26 +50,17 @@ class DataExportService {
     return const JsonEncoder.withIndent('  ').convert(payload);
   }
 
-  /// Writes the export JSON to a temporary file and opens Android's share sheet
-  /// so the user can save or send it wherever they choose.
+  /// Exports the JSON backup using Android's file share sheet on mobile
+  /// and in-memory `XFile.fromData` on Web (with clipboard fallback).
   static Future<bool> shareJsonBackup({
     required String fileName,
     required String jsonContent,
     required String subject,
-  }) async {
-    try {
-      final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/$fileName');
-      await file.writeAsString(jsonContent, flush: true);
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(file.path, mimeType: 'application/json')],
-          subject: subject,
-        ),
-      );
-      return true;
-    } catch (_) {
-      return false;
-    }
+  }) {
+    return shareJsonBackupPlatform(
+      fileName: fileName,
+      jsonContent: jsonContent,
+      subject: subject,
+    );
   }
 }

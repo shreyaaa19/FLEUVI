@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -873,7 +874,9 @@ class _StatusBannerCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       needsPermission
-                          ? 'FLEUVI never claims an alert is scheduled until Android grants permission.'
+                          ? (kIsWeb
+                              ? 'Browser demo mode: real OS alarms require the Android app. You can still explore all controls below.'
+                              : 'FLEUVI never claims an alert is scheduled until Android grants permission.')
                           : 'Saved privately on your phone.',
                       style: textTheme.bodySmall,
                     ),
@@ -882,7 +885,7 @@ class _StatusBannerCard extends StatelessWidget {
               ),
             ],
           ),
-          if (needsPermission) ...[
+          if (needsPermission && !kIsWeb) ...[
             const SizedBox(height: 12),
             FleuviButton(
               label: 'Allow Notifications',
