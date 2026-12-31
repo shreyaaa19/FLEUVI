@@ -1,130 +1,332 @@
-# FLEUVI
+# 🌸 FLEUVI
 
+### Your flow, your glow.
 
-**Your flow, your glow.**
+<p align="center">
+  <a href="https://shreyaaa19.github.io/FLEUVI/">
+    <strong>🌷 OPEN FLEUVI — LIVE INTERACTIVE DEMO</strong>
+  </a>
+</p>
 
-FLEUVI is a cute, modern, privacy-first menstrual health and period-care Android application built with **Flutter** and **Dart**. It stores all personal health records **encrypted on your own phone** — no cloud accounts, no ads, no third-party tracking, and no payment gateway enabled.
+<p align="center">
+  A modern, feminine and privacy-conscious menstrual health and period-care application built with Flutter and Dart.
+</p>
 
-> **Health & Wellness Notice:** FLEUVI provides personal tracking and general educational information only. It does **not** diagnose medical conditions, guarantee cycle predictions, or replace advice from a qualified healthcare professional.
-
----
-
-## Features
-
-- **Animated Launch Screen & Onboarding**
-  - Soft blush/lavender splash screen with the FLEUVI emblem and tagline.
-  - 6-step optional onboarding: Welcome, Preferred Name (optional), Cycle Info (*with "I don't know" options*), Period Goals, Reminder Preferences, and Privacy Promise.
-- **Home Dashboard**
-  - Personalized greeting, real Cycle Day & estimated next period range (only once real data exists), Today's check-in summary, active pad check reminder card, quick actions, and gentle self-care tips.
-- **Daily Period & Symptom Tracking**
-  - Flow levels (*No bleeding, Spotting, Light, Medium, Heavy*).
-  - Pain scale (`0–10`) with pain locations and notes.
-  - Multi-select symptoms (*Cramps, Headache, Bloating, Nausea, Breast tenderness, Fatigue, Acne, Back pain, Other*).
-  - Multi-select moods (*Happy, Calm, Sad, Anxious, Irritated, Emotional, Tired*).
-  - Daily note plus full edit & delete history.
-- **Interactive Period Calendar & Cycle Estimates**
-  - Monthly calendar with swipe & arrow navigation and soft pastel legend (*actual period, estimated period, logged symptoms, estimated fertile window, estimated ovulation day*).
-  - Log, edit, and delete period start/end dates with validation (no future dates or overlaps).
-  - Clearly labeled **estimated** date ranges that widen automatically for irregular cycle variation.
-  - Ovulation & fertile estimates shown **only** when at least 2 recorded periods exist.
-- **Smart Offline Notifications & Product Reminders**
-  - Real Android local notifications (`flutter_local_notifications` + boot receiver) that survive app close and phone restart.
-  - Period alerts (before & on estimated date), customizable daily care reminders (*Water, Morning hygiene, Meal, Night-time hygiene, Sleep*).
-  - Multi-select menstrual products (*Sanitary pads, Tampons, Menstrual cups, Period underwear, Reusable cloth pads, Other*).
-  - Sanitary pad check timer with flow pacing (*Light / Medium / Heavy*), **`I changed it`**, **`Snooze`**, **`Skip`**, **`Stop`**, quiet hours shifting, and discreet lock-screen wording.
-  - Honest status banners — never claims an alert is scheduled unless Android grants permission.
-- **FLEUVI Care Hub**
-  - **Period Hygiene Guide** (6 topics including handwashing, safe disposal, travel & sleep).
-  - **Menstrual Product Safety** (5 separate guides with usage, cleaning & safety notes).
-  - **Do's, Don'ts & Myths** (6 topic pairs + 6 myth-vs-fact cards).
-  - **Food & Hydration** (balanced, non-curative recommendations).
-  - **Pain & Self-Care** (warm compress safety, stretching, relaxation, sleep & **When to seek medical advice**).
-- **Personal Health Diary**
-  - Dedicated private journal with mood tags, physical changes, emotional changes, observations, daily notes, live keyword search, mood/observation filters, edit, and delete.
-- **Privacy, App Lock, Data Control & Free-Year Info**
-  - Optional 4-digit **App Lock** (stored as salted SHA-256 hash) + optional biometric unlock (`local_auth`) + offline **8-character Recovery Code**.
-  - Optional **Hide preview in Recent Apps** (`FLAG_SECURE`).
-  - Export all records or cycle history + diary as clean JSON (PIN/recovery hashes excluded).
-  - Delete individual diary entries or permanently delete all data (with `DELETE` confirmation).
-  - **First 12 Months Free** info screen (local start date, future premium placeholders, **zero payments/billing**).
+<p align="center">
+  💻 Interactive Web Demo | 📱 Android App | 🔒 Privacy-Focused
+</p>
 
 ---
 
-## Technology Used
+## 🌷 About FLEUVI
 
-- **Framework:** Flutter `3.44.4` (stable) · **Language:** Dart `3.12.2`
-- **Platform:** Android (tested on Android 15 / API 35; compiled with SDK 36)
-- **Typography & UI:** Material 3 + `google_fonts` (`Quicksand` & `Nunito`)
-- **Encrypted Local Storage:** `flutter_secure_storage` (Android Keystore)
-- **Notifications:** `flutter_local_notifications` (`21.0.0`) + `timezone`
-- **Security & Export:** `local_auth`, `crypto`, `share_plus`, `path_provider`
+FLEUVI is a cute, modern menstrual health and wellness application designed to help users understand and manage their menstrual cycles, track daily symptoms, maintain personal health records and build healthy period-care habits.
+
+FLEUVI is available as an Android application and an interactive browser demo.
+
+**Explore the live demo:**  
+https://shreyaaa19.github.io/FLEUVI/
+
+The Android application stores personal health records locally using secure storage. The browser demo uses browser-based storage and is intended for demonstration purposes.
+
+> **Health & Wellness Notice:** FLEUVI provides personal tracking and general educational information only. It does not diagnose medical conditions, guarantee cycle predictions or replace advice from a qualified healthcare professional.
 
 ---
 
-## Project Structure
+## ✨ Features
+
+### 1. Animated Launch Screen & Onboarding
+- Soft blush and lavender splash screen.
+- FLEUVI emblem and tagline.
+- Six-step optional onboarding.
+- Preferred name and cycle information.
+- Cycle information options including "I don't know".
+- Period goals, reminder preferences and privacy promise.
+
+### 2. Home Dashboard
+- Personalized greeting.
+- Cycle day and estimated next period range when sufficient data exists.
+- Today's check-in summary.
+- Active pad-check reminder card.
+- Quick actions and self-care tips.
+
+### 3. Daily Period & Symptom Tracking
+- Flow levels: No bleeding, Spotting, Light, Medium and Heavy.
+- Pain scale from 0–10.
+- Pain locations and notes.
+- Multiple symptom selections.
+- Mood tracking.
+- Daily notes.
+- Edit and delete tracking history.
+
+### 4. Interactive Period Calendar & Cycle Estimates
+- Interactive monthly calendar.
+- Swipe and arrow navigation.
+- Actual and estimated period dates.
+- Logged symptoms.
+- Estimated fertile window and ovulation day.
+- Period start and end date management.
+- Validation to prevent overlapping or future period entries.
+- Estimated date ranges that account for cycle variation.
+
+### 5. Smart Notifications & Menstrual Product Reminders
+- Android local notifications.
+- Period alerts.
+- Daily care reminders.
+- Menstrual product selection:
+  - Sanitary pads
+  - Tampons
+  - Menstrual cups
+  - Period underwear
+  - Reusable cloth pads
+  - Other
+- Pad-check timer.
+- Light, Medium and Heavy flow pacing.
+- Change, Snooze, Skip and Stop actions.
+- Quiet hours and discreet notification wording.
+
+**Browser demo:** Reminder screens and controls can be explored, but real Android background notifications are not provided by the browser demo.
+
+### 6. FLEUVI Care Hub
+- Period hygiene guide.
+- Menstrual product safety.
+- Do's and Don'ts.
+- Myths and facts.
+- Food and hydration recommendations.
+- Pain management and self-care.
+- Guidance on when to seek medical advice.
+
+### 7. Personal Health Diary
+- Private personal journal.
+- Mood tags.
+- Physical and emotional changes.
+- Daily observations and notes.
+- Keyword search.
+- Mood and observation filters.
+- Edit and delete entries.
+
+### 8. Privacy, Security & Data Management
+- Optional four-digit PIN app lock.
+- Salted SHA-256 PIN hashing.
+- Optional biometric authentication on supported Android devices.
+- Eight-character recovery code.
+- Hide preview in Android Recent Apps.
+- JSON data export.
+- Delete individual diary entries.
+- Permanently delete all personal data with confirmation.
+- First 12 Months Free information screen.
+- No payment gateway or billing implemented.
+
+---
+
+## 💻 Live Interactive Browser Demo
+
+Try FLEUVI directly in your browser without installing the Android application.
+
+### 🌸 [LAUNCH FLEUVI WEB DEMO](https://shreyaaa19.github.io/FLEUVI/)
+
+The browser demo lets visitors explore:
+
+- Onboarding experience.
+- Home dashboard.
+- Period calendar.
+- Daily tracking.
+- Care Hub.
+- Personal diary.
+- Reminder screens.
+- PIN lock and privacy settings.
+
+**Browser Demo Privacy Notice:**
+- Demo data stays in the browser used for testing.
+- Browser storage is different from Android Keystore encryption.
+- Avoid entering real or sensitive menstrual health information.
+- Clearing browser data may erase demo records.
+- Android-only features such as biometric authentication and real background notifications are not available in the browser.
+
+---
+
+## 🛠️ Technology Used
+
+| Technology | Purpose |
+|---|---|
+| Flutter 3.44.4 | Application framework |
+| Dart 3.12.2 | Programming language |
+| Material 3 | UI design |
+| Google Fonts | Typography |
+| flutter_secure_storage | Secure Android local storage |
+| flutter_local_notifications | Android notifications |
+| timezone | Notification scheduling |
+| local_auth | Biometric authentication |
+| crypto | Secure hashing |
+| share_plus | Sharing and export |
+| path_provider | File management |
+| Git & GitHub | Version control |
+| GitHub Pages | Web demo hosting |
+| GitHub Actions | Automated web deployment |
+
+**Supported platforms:** Android and Web browser.
+
+---
+
+## 📂 Project Structure
 
 ```text
 FLEUVI/
-├── android/                  # Android app config, custom launcher icon, splash & receivers
-├── assets/                   # Branding artwork (original FLEUVI icon)
+├── android/                  # Android configuration
+├── web/                      # Flutter Web configuration
+├── assets/                   # Branding and artwork
 ├── lib/
-│   ├── main.dart             # App entry point
-│   ├── app.dart              # Animated splash, App Lock lifecycle & root routing
-│   ├── core/                 # Theme, colors, constants & reusable rounded widgets
-│   ├── data/                 # Models, encrypted repositories & services (notifications, biometrics, export, hashing)
-│   └── features/             # splash, onboarding, navigation, home, cycle, tracking, reminders, care, diary, profile, security, subscription
-├── test/                     # Unit & widget tests covering every major feature
-├── pubspec.yaml              # Package list & metadata
-└── README.md                 # This beginner-friendly guide
+│   ├── main.dart             # Application entry point
+│   ├── app.dart              # Root application and routing
+│   ├── core/                 # Theme, colours and reusable widgets
+│   ├── data/                 # Models, repositories and services
+│   └── features/             # Application feature modules
+├── test/                     # Automated tests
+├── .github/
+│   └── workflows/            # GitHub Actions deployment
+├── pubspec.yaml              # Dependencies and metadata
+└── README.md                 # Project documentation
 ```
 
 ---
 
-## How to Run FLEUVI (Beginner Guide)
+## 🚀 How to Run FLEUVI Locally
 
-1. Open **PowerShell** and move into the project folder:
-   ```powershell
-   cd "C:\Users\DELL\OneDrive\Desktop\FLEUVI"
-   ```
-2. Check your setup:
-   ```powershell
-   flutter doctor
-   ```
-3. Run the automated tests:
-   ```powershell
-   flutter test --no-test-assets
-   ```
-4. Connect your Android phone with **USB debugging** enabled (and **Install via USB** ON for Redmi/Xiaomi phones), then run:
-   ```powershell
-   flutter run
-   ```
-   - Press **`r`** in PowerShell to hot-reload visual tweaks.
-   - Press **`q`** to stop the session (the app stays installed).
+### Requirements
+- Flutter SDK.
+- Dart SDK.
+- Android Studio or a suitable code editor.
+- Android phone or emulator.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/shreyaaa19/FLEUVI.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd FLEUVI
+```
+
+### 3. Check your Flutter setup
+
+```bash
+flutter doctor
+```
+
+### 4. Install dependencies
+
+```bash
+flutter pub get
+```
+
+### 5. Run automated tests
+
+```bash
+flutter test --no-test-assets
+```
+
+### 6. Run the Android application
+
+Connect your Android device with USB debugging enabled.
+
+```bash
+flutter run
+```
+
+### 7. Run the Web application locally
+
+```bash
+flutter run -d chrome
+```
 
 ---
 
-## How to Build the Android Test APK
+## 📱 Build the Android APK
 
-```powershell
+Run:
+
+```bash
 flutter build apk --release
 ```
 
-The built APK is saved at:
+APK output:
+
 ```text
-build\app\outputs\flutter-apk\app-release.apk
+build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Copy it to your phone (USB File Transfer → **Download** folder), tap it in **File Manager**, allow installs from that source if prompted, and tap **Install**.
-
-> **OneDrive Tip:** Because this project sits inside `OneDrive\Desktop`, OneDrive occasionally marks files inside `build\` as read-only sync placeholders. If Gradle complains it cannot delete a folder inside `build\app\intermediates`, delete only `build\app\intermediates` (never `lib/` or `android/`) and re-run the build command.
+Transfer the APK to your Android device and install it.
 
 ---
 
-## Known Limitations
+## 🌐 Build the Flutter Web Version
 
-- **Personal testing build:** The release APK is currently signed with debug keys for personal phone testing (not ready for Google Play upload without your own release keystore).
-- **Offline-only:** No cloud backup or multi-device sync yet — uninstalling the app or forgetting both your PIN and Recovery Code requires clearing app data.
-- **Notification timing on Android:** Uses battery-friendly inexact scheduling (`inexactAllowWhileIdle`). Some phones (especially Redmi/Xiaomi/Oppo/Vivo) may delay alerts unless battery optimization is set to *"No restrictions"* for FLEUVI.
-- **Google Fonts:** Fonts download automatically when online; if opened completely offline for the first time, Android safely falls back to the system font.
-- **No payments/billing:** The 12-month free window is tracked locally for informational display only. No payment gateway or paid subscription is implemented.
-=======
+Run:
+
+```bash
+flutter build web --release --base-href "/FLEUVI/"
+```
+
+The generated browser application is located in:
+
+```text
+build/web/
+```
+
+The live web version is hosted using GitHub Pages and deployed through GitHub Actions.
+
+---
+
+## 🔐 Privacy & Security
+
+FLEUVI is designed with privacy in mind.
+
+- Android health records are stored locally.
+- No cloud accounts are required.
+- No advertising or third-party tracking is included.
+- No payment gateway is implemented.
+- Exported JSON records exclude PIN and recovery-code hashes.
+- Browser demo data is stored separately in browser storage.
+
+Users should avoid entering sensitive personal health information when exploring the public browser demo.
+
+---
+
+## ⚠️ Known Limitations
+
+- The Android release APK currently uses debug signing keys and is intended for personal testing, not direct Google Play publication.
+- No cloud backup or multi-device synchronization is implemented.
+- Android notification delivery may be delayed by device battery optimization.
+- Browser demo notifications do not provide guaranteed Android-style background alarms.
+- Browser storage does not provide the same security guarantees as Android Keystore.
+- Biometric authentication and Android Recent Apps privacy protection are Android-specific.
+- Google Fonts may require internet access on first use.
+- The first 12 months free information is informational only; no billing system is implemented.
+- Cycle and ovulation predictions are estimates, not medical guarantees.
+
+---
+
+## 💗 Project Vision
+
+FLEUVI aims to make menstrual health tracking simpler, more comfortable and accessible through thoughtful design, useful reminders, educational resources and privacy-conscious technology.
+
+**Your flow, your glow. 🌸**
+
+---
+
+## 👩‍💻 Developer
+
+**GitHub:** [@shreyaaa19](https://github.com/shreyaaa19)
+
+**Project Repository:** [FLEUVI on GitHub](https://github.com/shreyaaa19/FLEUVI)
+
+**Live Interactive Demo:** [Try FLEUVI](https://shreyaaa19.github.io/FLEUVI/)
+
+---
+
+<p align="center">
+  Made with 💗 and Flutter
+</p>
