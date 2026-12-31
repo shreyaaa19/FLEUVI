@@ -1,5 +1,6 @@
 # FLEUVI
 
+
 **Your flow, your glow.**
 
 FLEUVI is a cute, modern, privacy-first menstrual health and period-care Android application built with **Flutter** and **Dart**. It stores all personal health records **encrypted on your own phone** — no cloud accounts, no ads, no third-party tracking, and no payment gateway enabled.
@@ -126,3 +127,4 @@ Copy it to your phone (USB File Transfer → **Download** folder), tap it in **F
 - **Notification timing on Android:** Uses battery-friendly inexact scheduling (`inexactAllowWhileIdle`). Some phones (especially Redmi/Xiaomi/Oppo/Vivo) may delay alerts unless battery optimization is set to *"No restrictions"* for FLEUVI.
 - **Google Fonts:** Fonts download automatically when online; if opened completely offline for the first time, Android safely falls back to the system font.
 - **No payments/billing:** The 12-month free window is tracked locally for informational display only. No payment gateway or paid subscription is implemented.
+=======
